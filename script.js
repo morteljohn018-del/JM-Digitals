@@ -1,6 +1,6 @@
 // ===== EDIT YOUR DETAILS HERE =====
 const CONTACT = {
-  email: "your-email@example.com",           // change to your real email
+  email: "morteljohn.018@gmail.com",           // change to your real email
   facebook: "https://facebook.com/your-page" // change to your Facebook link
 };
 
