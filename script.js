@@ -1,10 +1,9 @@
 // ===== EDIT YOUR DETAILS HERE =====
 const CONTACT = {
-  email: "morteljohn.018@gmail.com",           // change to your real email
-  facebook: "https://facebook.com/your-page" // change to your Facebook link
+  email: "morteljohn.018@gmail.com",
+  facebook: "https://facebook.com/your-page"
 };
 
-// Fill in contact links from the settings above
 document.getElementById("emailLink").href = "mailto:" + CONTACT.email;
 document.getElementById("emailLink").textContent = CONTACT.email;
 document.getElementById("fbLink").href = CONTACT.facebook;
@@ -22,18 +21,16 @@ burger.addEventListener("click", () => setMenu(!menu.classList.contains("open"))
 menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
 
 // ===== PORTFOLIO DEMO BUTTONS =====
-// Replace "#" in index.html with your real demo link when ready.
 document.querySelectorAll("[data-demo]").forEach(btn => {
   btn.addEventListener("click", e => {
     if (btn.getAttribute("href") === "#") {
       e.preventDefault();
-      alert("Demo link coming soon. Add your link to this button in index.html.");
+      alert("Demo link coming soon.");
     }
   });
 });
 
 // ===== CONTACT FORM =====
-// Opens the visitor's email app with the message filled in.
 const form = document.getElementById("contactForm");
 const msg = document.getElementById("formMsg");
 form.addEventListener("submit", e => {
@@ -55,10 +52,6 @@ form.addEventListener("submit", e => {
 
 // ===== SCROLL ANIMATIONS =====
 
-
-// Elements fade in as they enter the screen.
-// Animation repeats when scrolling up and down.
-
 document.documentElement.classList.add("js");
 
 document.querySelectorAll(
@@ -70,11 +63,7 @@ document.querySelectorAll(
 
 const seen = new IntersectionObserver((entries) => {
   entries.forEach((en) => {
-    if (en.isIntersecting) {
-      en.target.classList.add("in");
-    } else {
-      en.target.classList.remove("in");
-    }
+    en.target.classList.toggle("in", en.isIntersecting);
   });
 }, {
   threshold: 0.15
@@ -86,8 +75,6 @@ document.querySelectorAll(".reveal").forEach((el) => {
 
 
 // ===== REAL PROJECT SCREENSHOTS =====
-// Put images in an "images" folder: project1.png, project2.png, project3.png.
-// If a file exists it replaces the drawn mockup; if not, the mockup stays (no broken images).
 document.querySelectorAll("[data-shot]").forEach(box => {
   const img = new Image();
   img.className = "shot";
