@@ -55,6 +55,7 @@ form.addEventListener("submit", e => {
 
 // ===== SCROLL ANIMATIONS =====
 
+
 // Elements fade in as they enter the screen.
 // Animation repeats when scrolling up and down.
 
