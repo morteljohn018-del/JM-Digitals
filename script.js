@@ -54,14 +54,35 @@ form.addEventListener("submit", e => {
 });
 
 // ===== SCROLL ANIMATIONS =====
-// Elements fade in as they enter the screen. Add class "reveal" to any element to animate it.
+
+// Elements fade in as they enter the screen.
+// Animation repeats when scrolling up and down.
+
 document.documentElement.classList.add("js");
-document.querySelectorAll(".section h2, .sub, .about > *, .card, .steps li, .cta, .contact > *, .checks li")
-  .forEach((el, i) => { el.classList.add("reveal"); el.style.setProperty("--d", (i % 3) * 0.1 + "s"); });
-const seen = new IntersectionObserver((entries, obs) => {
-  entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); obs.unobserve(en.target); } });
-}, { threshold: 0.15 });
-document.querySelectorAll(".reveal").forEach(el => seen.observe(el));
+
+document.querySelectorAll(
+  ".section h2, .sub, .about > *, .card, .steps li, .cta, .contact > *, .checks li"
+).forEach((el, i) => {
+  el.classList.add("reveal");
+  el.style.setProperty("--d", (i % 3) * 0.1 + "s");
+});
+
+const seen = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) {
+      en.target.classList.add("in");
+    } else {
+      en.target.classList.remove("in");
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+document.querySelectorAll(".reveal").forEach((el) => {
+  seen.observe(el);
+});
+
 
 // ===== REAL PROJECT SCREENSHOTS =====
 // Put images in an "images" folder: project1.png, project2.png, project3.png.
